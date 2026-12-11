@@ -2,7 +2,6 @@
 
 Fixer les règles du jeu retenues : rôles (villageois, loup-garou, voyante, sorcière, chasseur, Cupidon…), nombre de joueurs, déroulé jour/nuit
 Choisir le mode de jeu : local sur un seul poste ou en réseau, console ou interface graphique
-Rédiger le cahier des charges et les user stories
 Faire les maquettes des écrans (menu, salon d'attente, partie, vote, fin de partie)
 
 2. Conception
@@ -10,18 +9,15 @@ Faire les maquettes des écrans (menu, salon d'attente, partie, vote, fin de par
 Diagrammes UML : cas d'utilisation, classes, séquence d'un tour complet
 Diagramme d'états de la partie (attente → nuit → jour → vote → fin)
 MCD/MLD pour MySQL : joueur, partie, rôle, participation, vote, action de nuit, historique
-Architecture : MVC et DAO, découpage en packages
-Choix techniques : JavaFX ou Swing, JDBC, Maven ou Gradle
+Choix techniques : Windows Builder
 
 3. Mise en place de l'environnement
 
-Dépôt Git, structure du projet, dépendances (driver MySQL, JUnit)
+Dépôt Git, structure du projet, dépendances
 Installation de MySQL, script de création de la base et jeu de données de test
-Classe de connexion JDBC et fichier de configuration
 
 4. Couche données
 
-Classes DAO et CRUD pour chaque entité
 Sauvegarde des parties, des votes et de l'historique des actions
 
 5. Moteur de jeu
@@ -30,7 +26,7 @@ Modèle objet : Joueur, Partie, une classe Role abstraite et ses sous-classes
 Distribution aléatoire des rôles
 Enchaînement des phases avec une machine à états
 Ordre des actions de nuit (Cupidon, voyante, loups, sorcière)
-Système de vote : dépouillement, égalité, élimination
+Système de vote : égalité, élimination
 Pouvoirs spéciaux : potions, tir du chasseur, amoureux
 Conditions de victoire
 
