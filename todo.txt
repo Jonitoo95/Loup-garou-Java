@@ -1,0 +1,74 @@
+1. Cadrage et analyse
+
+Fixer les règles du jeu retenues : rôles (villageois, loup-garou, voyante, sorcière, chasseur, Cupidon…), nombre de joueurs, déroulé jour/nuit
+Choisir le mode de jeu : local sur un seul poste ou en réseau, console ou interface graphique
+Rédiger le cahier des charges et les user stories
+Faire les maquettes des écrans (menu, salon d'attente, partie, vote, fin de partie)
+
+2. Conception
+
+Diagrammes UML : cas d'utilisation, classes, séquence d'un tour complet
+Diagramme d'états de la partie (attente → nuit → jour → vote → fin)
+MCD/MLD pour MySQL : joueur, partie, rôle, participation, vote, action de nuit, historique
+Architecture : MVC et DAO, découpage en packages
+Choix techniques : JavaFX ou Swing, JDBC, Maven ou Gradle
+
+3. Mise en place de l'environnement
+
+Dépôt Git, structure du projet, dépendances (driver MySQL, JUnit)
+Installation de MySQL, script de création de la base et jeu de données de test
+Classe de connexion JDBC et fichier de configuration
+
+4. Couche données
+
+Classes DAO et CRUD pour chaque entité
+Sauvegarde des parties, des votes et de l'historique des actions
+
+5. Moteur de jeu
+
+Modèle objet : Joueur, Partie, une classe Role abstraite et ses sous-classes
+Distribution aléatoire des rôles
+Enchaînement des phases avec une machine à états
+Ordre des actions de nuit (Cupidon, voyante, loups, sorcière)
+Système de vote : dépouillement, égalité, élimination
+Pouvoirs spéciaux : potions, tir du chasseur, amoureux
+Conditions de victoire
+
+6. Comptes à rebours
+
+Service de minuterie : ScheduledExecutorService ou Timeline en JavaFX
+Durée réglable pour chaque phase (nuit, débat, vote)
+Ce qui se passe quand le temps est écoulé : vote blanc, action passée, passage à la phase suivante
+Affichage du temps restant en direct dans l'interface
+Accès concurrents : gestion des threads, mise à jour de l'interface depuis le bon thread
+En option : pause et reprise par l'hôte
+
+7. Interface
+
+Menu principal, création et accès aux parties
+Écran de partie : liste des joueurs, rôle personnel, minuterie, journal des événements
+Écrans d'action de nuit et de vote
+Écran de fin de partie avec révélation des rôles
+
+8. Réseau (seulement si multijoueur sur plusieurs postes)
+
+Serveur et clients en sockets, protocole des messages
+Synchronisation des minuteries et de l'état de la partie entre les clients
+
+9. Comptes et statistiques (optionnel)
+
+Inscription et connexion, avec mots de passe hachés
+Statistiques : victoires, rôles joués
+
+10. Tests
+
+Tests unitaires JUnit du moteur : votes, victoires, pouvoirs
+Tests d'intégration avec la base
+Tests des minuteries : expiration, fin de phase
+Recette complète sur plusieurs parties
+
+11. Documentation et livraison
+
+Javadoc, documentation technique, manuel utilisateur
+Fichier .jar exécutable et script SQL d'installation
+Préparation de la soutenance ou démo
